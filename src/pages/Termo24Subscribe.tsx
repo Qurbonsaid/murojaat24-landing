@@ -4,7 +4,6 @@ import { Bell, Loader2, Search, Thermometer } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -211,13 +210,12 @@ const Termo24Subscribe = () => {
                 }`}
               >
                 <div className="flex items-start gap-3">
-                  <Checkbox
+                  <input
                     id={`device-${device._id}`}
+                    type="checkbox"
                     checked={isSelected}
-                    onCheckedChange={(val) =>
-                      toggleDevice(device._id, val === true)
-                    }
-                    className="mt-1"
+                    onChange={(e) => toggleDevice(device._id, e.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 rounded border border-input accent-primary cursor-pointer"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
